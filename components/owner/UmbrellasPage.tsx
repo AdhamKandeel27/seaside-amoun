@@ -3,7 +3,8 @@
 import { useState } from 'react';
 import { useTranslations, useLocale } from 'next-intl';
 import Link from 'next/link';
-import { Loader2, QrCode } from 'lucide-react';
+import { Loader2, QrCode, Eye, X } from 'lucide-react';
+import { QRCodeSVG } from 'qrcode.react';
 import { createBrowserClient } from '@/lib/supabase';
 import type { Umbrella } from '@/lib/database.types';
 
@@ -19,6 +20,9 @@ export default function UmbrellasPage({ initialUmbrellas }: Props) {
   const [adding, setAdding] = useState(false);
   const [addError, setAddError] = useState('');
   const [confirmToggle, setConfirmToggle] = useState<Umbrella | null>(null);
+  const [viewQr, setViewQr] = useState<Umbrella | null>(null);
+
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? 'http://localhost:3000';
 
   async function handleAdd(e: React.FormEvent) {
     e.preventDefault();
@@ -61,6 +65,40 @@ export default function UmbrellasPage({ initialUmbrellas }: Props) {
       setUmbrellas((prev) => prev.map((u) => u.id === umbrella.id ? data : u));
     }
     setConfirmToggle(null);
+  }
+
+  // Shared action buttons used in both desktop and mobile
+  function ActionButtons({ u }: { u: Umbrella }) {
+    return (
+      <>
+        <button
+          onClick={() => setViewQr(u)}
+          className="px-3 py-1.5 bg-white border border-teal-200 text-teal-700 text-xs rounded-lg
+            hover:bg-teal-50 flex items-center gap-1 transition-colors"
+        >
+          <Eye className="w-3.5 h-3.5" />
+          View QR
+        </button>
+        <Link
+          href={`/${locale}/owner/umbrellas/${u.id}/print`}
+          className="px-3 py-1.5 bg-white border border-gray-200 text-xs rounded-lg
+            hover:bg-gray-50 flex items-center gap-1 text-gray-700"
+        >
+          <QrCode className="w-3.5 h-3.5" />
+          {t('printQr')}
+        </Link>
+        <button
+          onClick={() => setConfirmToggle(u)}
+          className={`px-3 py-1.5 text-xs rounded-lg border transition-colors
+            ${u.active
+              ? 'border-amber-200 text-amber-700 hover:bg-amber-50'
+              : 'border-green-200 text-green-700 hover:bg-green-50'
+            }`}
+        >
+          {u.active ? t('deactivate') : t('reactivate')}
+        </button>
+      </>
+    );
   }
 
   return (
@@ -131,24 +169,7 @@ export default function UmbrellasPage({ initialUmbrellas }: Props) {
                   </td>
                   <td className="px-4 py-3">
                     <div className="flex gap-2">
-                      <Link
-                        href={`/${locale}/owner/umbrellas/${u.id}/print`}
-                        className="px-3 py-1.5 bg-white border border-gray-200 text-xs rounded-lg
-                          hover:bg-gray-50 flex items-center gap-1 text-gray-700"
-                      >
-                        <QrCode className="w-3.5 h-3.5" />
-                        {t('printQr')}
-                      </Link>
-                      <button
-                        onClick={() => setConfirmToggle(u)}
-                        className={`px-3 py-1.5 text-xs rounded-lg border transition-colors
-                          ${u.active
-                            ? 'border-amber-200 text-amber-700 hover:bg-amber-50'
-                            : 'border-green-200 text-green-700 hover:bg-green-50'
-                          }`}
-                      >
-                        {u.active ? t('deactivate') : t('reactivate')}
-                      </button>
+                      <ActionButtons u={u} />
                     </div>
                   </td>
                 </tr>
@@ -169,25 +190,54 @@ export default function UmbrellasPage({ initialUmbrellas }: Props) {
                 </span>
               </div>
               <div className="flex gap-2 flex-wrap">
-                <Link
-                  href={`/${locale}/owner/umbrellas/${u.id}/print`}
-                  className="px-3 py-1.5 bg-white border border-gray-200 text-xs rounded-lg hover:bg-gray-50 flex items-center gap-1 text-gray-700"
-                >
-                  <QrCode className="w-3.5 h-3.5" />
-                  {t('printQr')}
-                </Link>
-                <button
-                  onClick={() => setConfirmToggle(u)}
-                  className={`px-3 py-1.5 text-xs rounded-lg border
-                    ${u.active ? 'border-amber-200 text-amber-700' : 'border-green-200 text-green-700'}`}
-                >
-                  {u.active ? t('deactivate') : t('reactivate')}
-                </button>
+                <ActionButtons u={u} />
               </div>
             </div>
           ))}
         </div>
       </div>
+
+      {/* View QR modal */}
+      {viewQr && (
+        <div
+          className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4"
+          onClick={() => setViewQr(null)}
+        >
+          <div
+            className="bg-white rounded-2xl p-8 shadow-2xl flex flex-col items-center gap-5 w-full max-w-xs"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between w-full">
+              <p className="font-bold text-gray-900 text-lg">Umbrella #{viewQr.number}</p>
+              <button
+                onClick={() => setViewQr(null)}
+                className="p-1.5 rounded-lg hover:bg-gray-100 text-gray-400"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <QRCodeSVG
+              value={`${appUrl}/menu/${viewQr.id}`}
+              size={220}
+              level="M"
+            />
+
+            <p className="text-xs text-gray-400 font-mono break-all text-center">
+              {appUrl}/menu/{viewQr.id}
+            </p>
+
+            <Link
+              href={`/${locale}/owner/umbrellas/${viewQr.id}/print`}
+              className="w-full text-center px-4 py-2 bg-teal-600 text-white rounded-xl text-sm font-medium
+                hover:bg-teal-700 transition-colors flex items-center justify-center gap-2"
+            >
+              <QrCode className="w-4 h-4" />
+              {t('printQr')}
+            </Link>
+          </div>
+        </div>
+      )}
 
       {/* Confirm toggle dialog */}
       {confirmToggle && (

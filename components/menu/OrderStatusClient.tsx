@@ -70,17 +70,17 @@ export default function OrderStatusClient({ initialOrder }: Props) {
   });
 
   return (
-    <div className="min-h-screen bg-sand-50">
+    <div className="min-h-screen bg-blush">
       {/* Header */}
-      <header className="bg-teal-700 text-white px-4 py-5 text-center">
-        <h1 className="text-2xl font-bold">🌊 Seaside</h1>
-        <p className="text-teal-200 text-sm mt-1">{t('umbrella', { number: order.umbrella_number })}</p>
+      <header className="bg-driftwood text-cream px-4 py-5 text-center">
+        <h1 className="text-2xl font-bold tracking-wide">Sea Side</h1>
+        <p className="text-cream/60 text-sm mt-1">{t('umbrella', { number: order.umbrella_number })}</p>
       </header>
 
       <div className="max-w-md mx-auto px-4 py-6 space-y-6">
         {/* Status card */}
         <div className={`rounded-2xl p-6 text-center shadow-sm
-          ${order.status === 'done' ? 'bg-green-50 border border-green-200' : 'bg-white border border-sand-200'}`}>
+          ${order.status === 'done' ? 'bg-green-50 border border-green-200' : 'bg-cream border border-shore'}`}>
           {order.status === 'pending' ? (
             <>
               <div className="flex items-center justify-center gap-3 mb-3">
@@ -99,13 +99,13 @@ export default function OrderStatusClient({ initialOrder }: Props) {
         </div>
 
         {/* Order details */}
-        <div className="bg-white rounded-2xl shadow-sm border border-sand-200 p-4 space-y-3">
+        <div className="bg-cream rounded-2xl shadow-sm border border-shore p-4 space-y-3">
           <div className="flex items-center justify-between text-sm text-gray-500">
             <span>{order.customer_name}</span>
             <span>{t('orderedAt', { time: orderedAt })}</span>
           </div>
-          <hr className="border-sand-100" />
-          <h3 className="font-semibold text-gray-700">{t('items')}</h3>
+          <hr className="border-shore" />
+          <h3 className="font-semibold text-driftwood">{t('items')}</h3>
           <ul className="space-y-2">
             {items.map((item, idx) => (
               <li key={idx} className="flex items-start justify-between gap-2 text-sm">
@@ -125,8 +125,8 @@ export default function OrderStatusClient({ initialOrder }: Props) {
           </ul>
           {order.total_amount != null && (
             <>
-              <hr className="border-sand-100" />
-              <div className="flex justify-between text-sm font-semibold text-gray-800">
+              <hr className="border-shore" />
+              <div className="flex justify-between text-sm font-semibold text-driftwood">
                 <span>Total</span>
                 <span>{order.total_amount.toFixed(2)} EGP</span>
               </div>
@@ -138,8 +138,8 @@ export default function OrderStatusClient({ initialOrder }: Props) {
         {order.status === 'done' && (
           <button
             onClick={() => router.push(`/${locale}/menu/${order.umbrella_id}`)}
-            className="w-full py-3 bg-teal-600 text-white rounded-xl font-semibold
-              hover:bg-teal-700 transition-colors text-base"
+            className="w-full py-3 bg-driftwood text-cream rounded-xl font-semibold
+              hover:opacity-90 transition-opacity text-base"
           >
             {t('orderAgain')}
           </button>

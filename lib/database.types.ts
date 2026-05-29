@@ -27,6 +27,7 @@ export interface Database {
           name_en: string;
           name_ar: string;
           price: number;
+          category: string | null;
           has_milk_option: boolean;
           available: boolean;
           created_at: string;
@@ -36,6 +37,7 @@ export interface Database {
           name_en: string;
           name_ar: string;
           price: number;
+          category?: string | null;
           has_milk_option?: boolean;
           available?: boolean;
           created_at?: string;
@@ -44,6 +46,7 @@ export interface Database {
           name_en?: string;
           name_ar?: string;
           price?: number;
+          category?: string | null;
           has_milk_option?: boolean;
           available?: boolean;
         };

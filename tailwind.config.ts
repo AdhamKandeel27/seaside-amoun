@@ -12,6 +12,13 @@ const config: Config = {
         arabic: ["var(--font-noto-arabic)", "sans-serif"],
       },
       colors: {
+        // Seaside brand palette (customer menu)
+        blush: "#f0e0d6",
+        cream: "#faf3ee",
+        shore: "#e8d0c0",
+        driftwood: "#2c1a0e",
+        seagreen: "#2d6a4f",
+        // Utility sand scale (owner/worker portals)
         sand: {
           50: "#FFFDF8",
           100: "#FFF8ED",

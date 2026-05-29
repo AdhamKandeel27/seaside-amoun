@@ -19,6 +19,25 @@ interface Props {
   menuItems: MenuItem[];
 }
 
+const CATEGORY_ORDER = [
+  'hot_coffee', 'chocolate', 'mocha', 'tea', 'soft_drinks',
+  'mojito', 'frappe', 'milk_blend', 'iced_coffee', 'iced_soft_drinks', 'matcha',
+];
+
+const CATEGORY_META: Record<string, { en: string; ar: string; icon: string }> = {
+  hot_coffee:       { en: 'Hot Coffee',            ar: 'قهوة ساخنة',           icon: '☕' },
+  chocolate:        { en: 'Hot & Iced Chocolate',  ar: 'شوكولاتة ساخنة وباردة', icon: '🍫' },
+  mocha:            { en: 'Mocha',                 ar: 'موكا',                  icon: '☕' },
+  tea:              { en: 'Tea',                   ar: 'شاي',                   icon: '🍵' },
+  soft_drinks:      { en: 'Water & Soft Drinks',   ar: 'مياه ومشروبات',         icon: '💧' },
+  mojito:           { en: 'Mojito',                ar: 'موهيتو',                icon: '🌿' },
+  frappe:           { en: 'Frappe',                ar: 'فرابيه',                icon: '🥤' },
+  milk_blend:       { en: 'Milk Blend',            ar: 'ميلك بليند',            icon: '🥛' },
+  iced_coffee:      { en: 'Iced Coffee',           ar: 'قهوة مثلجة',            icon: '☕' },
+  iced_soft_drinks: { en: 'Iced & Soft Drinks',    ar: 'مشروبات باردة',         icon: '🧊' },
+  matcha:           { en: 'Matcha',                ar: 'ماتشا',                 icon: '🍵' },
+};
+
 export default function MenuClient({ umbrella, menuItems }: Props) {
   const t = useTranslations('menu');
   const locale = useLocale();
@@ -52,18 +71,27 @@ export default function MenuClient({ umbrella, menuItems }: Props) {
   }
 
   function setMilk(itemId: string, milk: 'full_cream' | 'skimmed') {
-    setCart((prev) => ({
-      ...prev,
-      [itemId]: { ...prev[itemId], milk },
-    }));
+    setCart((prev) => ({ ...prev, [itemId]: { ...prev[itemId], milk } }));
   }
 
   const selectedItems = menuItems.filter((i) => cart[i.id]?.qty > 0);
   const totalItems = selectedItems.reduce((s, i) => s + (cart[i.id]?.qty ?? 0), 0);
-  const totalPrice = selectedItems.reduce(
-    (s, i) => s + i.price * (cart[i.id]?.qty ?? 0),
-    0
-  );
+  const totalPrice = selectedItems.reduce((s, i) => s + i.price * (cart[i.id]?.qty ?? 0), 0);
+
+  // Group by category in defined order
+  const grouped = [
+    ...CATEGORY_ORDER.map((cat) => ({
+      key: cat,
+      meta: CATEGORY_META[cat],
+      items: menuItems.filter((item) => item.category === cat),
+    })).filter((g) => g.items.length > 0),
+    // Catch-all for uncategorized items
+    {
+      key: '__other__',
+      meta: { en: 'Other', ar: 'أخرى', icon: '🍽️' },
+      items: menuItems.filter((item) => !item.category || !CATEGORY_ORDER.includes(item.category)),
+    },
+  ].filter((g) => g.items.length > 0);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -126,15 +154,15 @@ export default function MenuClient({ umbrella, menuItems }: Props) {
     }
   }
 
-  // Success screen
+  // ── Success screen ──────────────────────────────────────────────────────────
   if (orderId) {
     return (
-      <div className="min-h-screen bg-sand-50 flex flex-col items-center justify-center p-6 text-center gap-6">
+      <div className="min-h-screen bg-blush flex flex-col items-center justify-center p-6 text-center gap-6">
         <div className="text-6xl">🌊</div>
-        <h1 className="text-2xl font-bold text-teal-800">{t('orderSuccess')}</h1>
+        <h2 className="text-2xl font-bold text-driftwood">{t('orderSuccess')}</h2>
         <Link
           href={`/${locale}/order-status/${orderId}`}
-          className="px-6 py-3 bg-teal-600 text-white rounded-xl font-semibold hover:bg-teal-700 transition-colors"
+          className="px-8 py-3 bg-driftwood text-cream rounded-xl font-semibold hover:opacity-90 transition-opacity"
         >
           {t('checkStatus')}
         </Link>
@@ -142,28 +170,30 @@ export default function MenuClient({ umbrella, menuItems }: Props) {
     );
   }
 
+  // ── Menu ────────────────────────────────────────────────────────────────────
   return (
-    <div className="min-h-screen bg-sand-50 pb-32">
+    <div className="min-h-screen bg-blush pb-32">
+
       {/* Header */}
-      <header className="sticky top-0 z-10 bg-sand-50/95 backdrop-blur border-b border-sand-200 px-4 py-3">
-        <div className="max-w-3xl mx-auto flex items-center justify-between">
+      <header className="sticky top-0 z-10 bg-blush/95 backdrop-blur border-b border-shore px-4 py-3">
+        <div className="max-w-3xl mx-auto flex items-center justify-between gap-3">
           <div>
-            <h1 className="text-xl font-bold text-teal-800">🌊 Seaside</h1>
-            <p className="text-sm text-gray-500">{t('umbrella', { number: umbrella.number })}</p>
+            <h1 className="text-xl font-bold text-driftwood tracking-wide">Sea Side</h1>
+            <p className="text-xs text-driftwood/60 mt-0.5">
+              {t('umbrella', { number: umbrella.number })}
+            </p>
           </div>
-          <LanguageToggle className="text-teal-700 border-teal-300" />
+          <LanguageToggle className="text-driftwood border-shore text-xs" />
         </div>
       </header>
 
       {/* Existing order banner */}
       {existingOrderId && (
         <div className="max-w-3xl mx-auto px-4 pt-3">
-          <div className="bg-amber-50 border border-amber-200 rounded-xl px-4 py-3 text-sm flex items-center justify-between gap-2">
-            <span className="text-amber-800">{t('existingOrder')}</span>
-            <Link
-              href={`/${locale}/order-status/${existingOrderId}`}
-              className="text-amber-700 font-medium underline shrink-0"
-            >
+          <div className="bg-cream border border-shore rounded-xl px-4 py-3 text-sm flex items-center justify-between gap-2">
+            <span className="text-driftwood/80">{t('existingOrder')}</span>
+            <Link href={`/${locale}/order-status/${existingOrderId}`}
+              className="text-driftwood font-semibold underline shrink-0">
               {t('existingOrderLink')} →
             </Link>
           </div>
@@ -171,18 +201,20 @@ export default function MenuClient({ umbrella, menuItems }: Props) {
       )}
 
       <form onSubmit={handleSubmit} noValidate>
-        <div className="max-w-3xl mx-auto px-4 pt-4 space-y-4">
+        <div className="max-w-3xl mx-auto px-4 pt-5 space-y-6">
+
           {/* Customer info */}
-          <div className="bg-white rounded-2xl shadow-sm border border-sand-100 p-4 space-y-3">
+          <div className="bg-cream rounded-2xl border border-shore p-4 space-y-3">
             <div>
               <input
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder={t('customerName')}
-                className="w-full px-4 py-3 rounded-xl border border-gray-200 text-base focus:outline-none focus:ring-2 focus:ring-teal-400 placeholder-gray-400"
+                className="w-full px-4 py-3 rounded-xl border border-shore bg-blush text-driftwood text-base
+                  placeholder-driftwood/40 focus:outline-none focus:ring-2 focus:ring-driftwood/30"
               />
-              {errors.name && <p className="text-red-500 text-xs mt-1 ps-1">{errors.name}</p>}
+              {errors.name && <p className="text-red-600 text-xs mt-1 ps-1">{errors.name}</p>}
             </div>
             <div>
               <input
@@ -190,32 +222,63 @@ export default function MenuClient({ umbrella, menuItems }: Props) {
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder={t('customerPhone')}
-                className="w-full px-4 py-3 rounded-xl border border-gray-200 text-base focus:outline-none focus:ring-2 focus:ring-teal-400 placeholder-gray-400"
+                className="w-full px-4 py-3 rounded-xl border border-shore bg-blush text-driftwood text-base
+                  placeholder-driftwood/40 focus:outline-none focus:ring-2 focus:ring-driftwood/30"
               />
-              {errors.phone && <p className="text-red-500 text-xs mt-1 ps-1">{errors.phone}</p>}
+              {errors.phone && <p className="text-red-600 text-xs mt-1 ps-1">{errors.phone}</p>}
             </div>
           </div>
 
-          {/* Menu grid */}
-          <h2 className="text-lg font-semibold text-gray-700 px-1">{t('title')}</h2>
+          {/* Menu title */}
+          <div className="text-center">
+            <h2 className="text-2xl font-bold text-driftwood tracking-wide">{t('title')}</h2>
+            <p className="text-driftwood/50 text-sm mt-1">〜〜〜</p>
+          </div>
+
           {errors.items && (
-            <p className="text-red-500 text-sm px-1">{errors.items}</p>
+            <p className="text-red-600 text-sm text-center">{errors.items}</p>
           )}
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
-            {menuItems.map((item) => (
-              <div key={item.id}>
-                <MenuItemCard
-                  item={item}
-                  entry={cart[item.id] ?? { qty: 0, milk: null }}
-                  onQtyChange={(qty) => setQty(item.id, qty)}
-                  onMilkChange={(milk) => setMilk(item.id, milk)}
-                />
-                {errors[`milk_${item.id}`] && (
-                  <p className="text-red-500 text-xs mt-1 px-1">{errors[`milk_${item.id}`]}</p>
+
+          {/* Category sections */}
+          {grouped.map((group, gIdx) => {
+            const label = locale === 'ar' ? group.meta.ar : group.meta.en;
+            return (
+              <div key={group.key}>
+                {/* Section header — dark pill */}
+                <div className="flex items-center gap-2 mb-3">
+                  <div className="flex items-center gap-2 bg-driftwood text-cream px-4 py-2 rounded-xl text-sm font-semibold">
+                    <span>{group.meta.icon}</span>
+                    <span>{label}</span>
+                  </div>
+                  <div className="flex-1 border-t border-dashed border-shore" />
+                </div>
+
+                {/* Items grid */}
+                <div className="grid grid-cols-2 md:grid-cols-3 gap-2.5">
+                  {group.items.map((item) => (
+                    <div key={item.id}>
+                      <MenuItemCard
+                        item={item}
+                        entry={cart[item.id] ?? { qty: 0, milk: null }}
+                        onQtyChange={(qty) => setQty(item.id, qty)}
+                        onMilkChange={(milk) => setMilk(item.id, milk)}
+                      />
+                      {errors[`milk_${item.id}`] && (
+                        <p className="text-red-600 text-xs mt-1 px-1">{errors[`milk_${item.id}`]}</p>
+                      )}
+                    </div>
+                  ))}
+                </div>
+
+                {/* Wave divider between sections */}
+                {gIdx < grouped.length - 1 && (
+                  <p className="text-center text-shore text-lg mt-5 tracking-widest select-none">
+                    〜 〜 〜
+                  </p>
                 )}
               </div>
-            ))}
-          </div>
+            );
+          })}
 
           {/* Notes */}
           <textarea
@@ -223,27 +286,31 @@ export default function MenuClient({ umbrella, menuItems }: Props) {
             onChange={(e) => setNotes(e.target.value)}
             placeholder={t('notes')}
             rows={3}
-            className="w-full px-4 py-3 rounded-xl border border-gray-200 text-base focus:outline-none focus:ring-2 focus:ring-teal-400 placeholder-gray-400 resize-none"
+            className="w-full px-4 py-3 rounded-xl border border-shore bg-cream text-driftwood text-base
+              placeholder-driftwood/40 focus:outline-none focus:ring-2 focus:ring-driftwood/30 resize-none"
           />
 
-          {errors.submit && (
-            <p className="text-red-500 text-sm px-1">{errors.submit}</p>
-          )}
+          {errors.submit && <p className="text-red-600 text-sm text-center">{errors.submit}</p>}
+
+          {/* Footer tagline */}
+          <p className="text-center text-driftwood/40 text-xs pb-2 italic">
+            Enjoy your favorite drink with the perfect sea view 🌊
+          </p>
         </div>
 
         {/* Sticky bottom bar */}
         {totalItems > 0 && (
-          <div className="fixed bottom-0 inset-x-0 bg-white border-t border-sand-200 shadow-lg px-4 py-3 z-10">
+          <div className="fixed bottom-0 inset-x-0 bg-driftwood shadow-lg px-4 py-3 z-10">
             <div className="max-w-3xl mx-auto flex items-center gap-4">
               <div className="flex-1">
-                <p className="text-sm text-gray-500">{totalItems} item{totalItems !== 1 ? 's' : ''}</p>
-                <p className="font-bold text-teal-800 text-lg">{totalPrice.toFixed(2)} EGP</p>
+                <p className="text-xs text-cream/60">{totalItems} item{totalItems !== 1 ? 's' : ''}</p>
+                <p className="font-bold text-cream text-lg">{totalPrice.toFixed(0)} EGP</p>
               </div>
               <button
                 type="submit"
                 disabled={submitting}
-                className="px-6 py-3 bg-teal-600 text-white rounded-xl font-semibold text-base
-                  hover:bg-teal-700 disabled:opacity-60 transition-colors flex items-center gap-2"
+                className="px-6 py-3 bg-cream text-driftwood rounded-xl font-bold text-base
+                  hover:opacity-90 disabled:opacity-50 transition-opacity flex items-center gap-2"
               >
                 {submitting && <Loader2 className="w-4 h-4 animate-spin" />}
                 {submitting ? t('placing') : t('placeOrder')}
