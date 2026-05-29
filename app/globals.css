@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #FFFDF8;
+  --foreground: #1a1a1a;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+}
+
+[lang="ar"] body,
+[lang="ar"] {
+  font-family: var(--font-noto-arabic), "Noto Sans Arabic", sans-serif;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .min-tap {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}

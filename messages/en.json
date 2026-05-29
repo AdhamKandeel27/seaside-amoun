@@ -1,0 +1,146 @@
+{
+  "common": {
+    "appName": "Seaside",
+    "language": "العربية"
+  },
+  "menu": {
+    "title": "Our Menu",
+    "umbrella": "Umbrella {number}",
+    "customerName": "Your name",
+    "customerPhone": "Phone number",
+    "notes": "Any special requests?",
+    "milkLabel": "Milk type",
+    "milkFullCream": "Full cream",
+    "milkSkimmed": "Skimmed",
+    "qtyLabel": "Qty",
+    "placeOrder": "Place order",
+    "placing": "Placing order...",
+    "orderSuccess": "Order placed! Someone will bring it to you shortly.",
+    "checkStatus": "Check order status",
+    "existingOrder": "You have an existing order.",
+    "existingOrderLink": "Check its status",
+    "validation": {
+      "nameRequired": "Please enter your name",
+      "phoneRequired": "Please enter your phone number",
+      "noItems": "Please select at least one item",
+      "milkRequired": "Please choose a milk type for {name}"
+    }
+  },
+  "orderStatus": {
+    "title": "Order Status",
+    "pending": "Your order is being prepared...",
+    "done": "Your order is ready! Come pick it up at the bar or we'll bring it to you shortly.",
+    "umbrella": "Umbrella {number}",
+    "orderedAt": "Ordered at {time}",
+    "items": "Your order",
+    "notFound": "Order not found.",
+    "orderAgain": "Order again"
+  },
+  "worker": {
+    "title": "Orders — Seaside",
+    "noOrders": "No pending orders — all clear!",
+    "markDone": "Done",
+    "umbrella": "Umbrella {number}",
+    "phone": "Phone",
+    "notes": "Notes",
+    "justNow": "Just now",
+    "minAgo": "{count} min ago",
+    "newOrder": "New order!",
+    "language": "English"
+  },
+  "workerAuth": {
+    "title": "Seaside",
+    "subtitle": "Enter worker PIN",
+    "placeholder": "• • • •",
+    "enter": "Enter",
+    "wrong": "Incorrect PIN. Try again."
+  },
+  "owner": {
+    "orders": "Orders",
+    "menuItems": "Menu",
+    "settings": "Settings",
+    "qrCodes": "QR Codes",
+    "umbrellas": "Umbrellas",
+    "signOut": "Sign out",
+    "totalOrders": "Total orders",
+    "totalRevenue": "Total revenue (EGP)",
+    "pendingOrders": "Pending",
+    "completedOrders": "Completed",
+    "filterAll": "All",
+    "filterPending": "Pending",
+    "filterDone": "Done",
+    "filterToday": "Today",
+    "filterAllTime": "All time",
+    "markDone": "Mark as done",
+    "noOrders": "No orders yet.",
+    "language": "العربية"
+  },
+  "menuMgmt": {
+    "title": "Manage Menu",
+    "addItem": "Add item",
+    "nameEn": "Name (English)",
+    "nameAr": "Name (Arabic)",
+    "price": "Price (EGP)",
+    "hasMilk": "Has milk option",
+    "available": "Available",
+    "save": "Save",
+    "saving": "Saving...",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "confirmDelete": "Delete this item? This cannot be undone."
+  },
+  "settings": {
+    "title": "Settings",
+    "workerPinSection": "Worker Portal PIN",
+    "workerPinDesc": "Workers use this PIN to access the orders screen.",
+    "currentPin": "Current PIN",
+    "newPin": "New PIN (4 digits)",
+    "savePin": "Save PIN",
+    "pinSaved": "PIN updated successfully.",
+    "pinError": "PIN must be exactly 4 digits (numbers only)."
+  },
+  "auth": {
+    "title": "Seaside — Owner Login",
+    "email": "Email address",
+    "password": "Password",
+    "signIn": "Sign in",
+    "signingIn": "Signing in...",
+    "invalidCredentials": "Invalid email or password."
+  },
+  "changePassword": {
+    "title": "Set your new password",
+    "subtitle": "You must set a new password before continuing.",
+    "newPassword": "New password",
+    "confirmPassword": "Confirm password",
+    "save": "Set password",
+    "saving": "Saving...",
+    "mismatch": "Passwords do not match.",
+    "tooShort": "Password must be at least 8 characters.",
+    "success": "Password updated. Redirecting..."
+  },
+  "umbrellas": {
+    "title": "Umbrellas",
+    "addUmbrella": "Add umbrella",
+    "umbrellaNumber": "Umbrella number",
+    "add": "Add",
+    "adding": "Adding...",
+    "printQr": "Print QR",
+    "printAll": "Print all QR codes",
+    "deactivate": "Deactivate",
+    "reactivate": "Reactivate",
+    "active": "Active",
+    "inactive": "Inactive",
+    "confirmDeactivate": "Deactivate umbrella {number}? Its QR code will stop working.",
+    "confirmReactivate": "Reactivate umbrella {number}?",
+    "duplicateNumber": "Umbrella {number} already exists.",
+    "invalidNumber": "Please enter a valid positive number.",
+    "printTitle": "Umbrella {number}",
+    "printBack": "← Back to umbrellas",
+    "unavailable": "This umbrella is currently unavailable. Please ask a staff member for assistance.",
+    "invalidQr": "This QR code is not valid."
+  },
+  "qr": {
+    "title": "QR Codes — Print All",
+    "umbrella": "Umbrella {number}"
+  }
+}

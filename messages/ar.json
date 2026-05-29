@@ -1,0 +1,146 @@
+{
+  "common": {
+    "appName": "سيسايد",
+    "language": "English"
+  },
+  "menu": {
+    "title": "قائمتنا",
+    "umbrella": "مظلة {number}",
+    "customerName": "اسمك",
+    "customerPhone": "رقم الهاتف",
+    "notes": "أي طلبات خاصة؟",
+    "milkLabel": "نوع الحليب",
+    "milkFullCream": "كريمة كاملة",
+    "milkSkimmed": "خالي الدسم",
+    "qtyLabel": "الكمية",
+    "placeOrder": "تأكيد الطلب",
+    "placing": "جارٍ إرسال الطلب...",
+    "orderSuccess": "تم إرسال طلبك! سيتم توصيله إليك قريباً.",
+    "checkStatus": "تتبع الطلب",
+    "existingOrder": "لديك طلب سابق.",
+    "existingOrderLink": "تتبع طلبك",
+    "validation": {
+      "nameRequired": "من فضلك أدخل اسمك",
+      "phoneRequired": "من فضلك أدخل رقم هاتفك",
+      "noItems": "من فضلك اختر عنصراً واحداً على الأقل",
+      "milkRequired": "من فضلك اختر نوع الحليب لـ {name}"
+    }
+  },
+  "orderStatus": {
+    "title": "حالة الطلب",
+    "pending": "جارٍ تحضير طلبك...",
+    "done": "طلبك جاهز! تفضل باستلامه من الكاونتر أو سيتم توصيله إليك قريباً.",
+    "umbrella": "مظلة {number}",
+    "orderedAt": "تم الطلب في {time}",
+    "items": "طلبك",
+    "notFound": "لم يتم العثور على الطلب.",
+    "orderAgain": "طلب مجدداً"
+  },
+  "worker": {
+    "title": "الطلبات — سيسايد",
+    "noOrders": "لا طلبات معلقة — كل شيء تمام!",
+    "markDone": "تم",
+    "umbrella": "مظلة {number}",
+    "phone": "الهاتف",
+    "notes": "ملاحظات",
+    "justNow": "الآن",
+    "minAgo": "منذ {count} دقيقة",
+    "newOrder": "طلب جديد!",
+    "language": "English"
+  },
+  "workerAuth": {
+    "title": "سيسايد",
+    "subtitle": "أدخل رمز PIN",
+    "placeholder": "• • • •",
+    "enter": "دخول",
+    "wrong": "الرمز غير صحيح. حاول مجدداً."
+  },
+  "owner": {
+    "orders": "الطلبات",
+    "menuItems": "القائمة",
+    "settings": "الإعدادات",
+    "qrCodes": "رموز QR",
+    "umbrellas": "المظلات",
+    "signOut": "تسجيل الخروج",
+    "totalOrders": "إجمالي الطلبات",
+    "totalRevenue": "إجمالي الإيرادات (ج.م)",
+    "pendingOrders": "معلقة",
+    "completedOrders": "مكتملة",
+    "filterAll": "الكل",
+    "filterPending": "معلقة",
+    "filterDone": "مكتملة",
+    "filterToday": "اليوم",
+    "filterAllTime": "كل الوقت",
+    "markDone": "تحديد كمكتمل",
+    "noOrders": "لا توجد طلبات بعد.",
+    "language": "العربية"
+  },
+  "menuMgmt": {
+    "title": "إدارة القائمة",
+    "addItem": "إضافة عنصر",
+    "nameEn": "الاسم (إنجليزي)",
+    "nameAr": "الاسم (عربي)",
+    "price": "السعر (ج.م)",
+    "hasMilk": "يتضمن خيار الحليب",
+    "available": "متاح",
+    "save": "حفظ",
+    "saving": "جارٍ الحفظ...",
+    "cancel": "إلغاء",
+    "delete": "حذف",
+    "confirmDelete": "حذف هذا العنصر؟ لا يمكن التراجع عن هذا الإجراء."
+  },
+  "settings": {
+    "title": "الإعدادات",
+    "workerPinSection": "رمز PIN لبوابة الموظفين",
+    "workerPinDesc": "يستخدم الموظفون هذا الرمز للوصول إلى شاشة الطلبات.",
+    "currentPin": "الرمز الحالي",
+    "newPin": "رمز جديد (4 أرقام)",
+    "savePin": "حفظ الرمز",
+    "pinSaved": "تم تحديث الرمز بنجاح.",
+    "pinError": "يجب أن يتكون الرمز من 4 أرقام فقط."
+  },
+  "auth": {
+    "title": "سيسايد — تسجيل دخول المالك",
+    "email": "البريد الإلكتروني",
+    "password": "كلمة المرور",
+    "signIn": "تسجيل الدخول",
+    "signingIn": "جارٍ تسجيل الدخول...",
+    "invalidCredentials": "البريد الإلكتروني أو كلمة المرور غير صحيحة."
+  },
+  "changePassword": {
+    "title": "تعيين كلمة مرور جديدة",
+    "subtitle": "يجب عليك تعيين كلمة مرور جديدة قبل المتابعة.",
+    "newPassword": "كلمة المرور الجديدة",
+    "confirmPassword": "تأكيد كلمة المرور",
+    "save": "تعيين كلمة المرور",
+    "saving": "جارٍ الحفظ...",
+    "mismatch": "كلمتا المرور غير متطابقتين.",
+    "tooShort": "يجب أن تتكون كلمة المرور من 8 أحرف على الأقل.",
+    "success": "تم تحديث كلمة المرور. جارٍ التحويل..."
+  },
+  "umbrellas": {
+    "title": "المظلات",
+    "addUmbrella": "إضافة مظلة",
+    "umbrellaNumber": "رقم المظلة",
+    "add": "إضافة",
+    "adding": "جارٍ الإضافة...",
+    "printQr": "طباعة QR",
+    "printAll": "طباعة كل الـ QR",
+    "deactivate": "تعطيل",
+    "reactivate": "تفعيل",
+    "active": "نشط",
+    "inactive": "غير نشط",
+    "confirmDeactivate": "تعطيل مظلة {number}؟ سيتوقف رمز QR الخاص بها عن العمل.",
+    "confirmReactivate": "تفعيل مظلة {number}؟",
+    "duplicateNumber": "مظلة {number} موجودة بالفعل.",
+    "invalidNumber": "من فضلك أدخل رقماً موجباً صحيحاً.",
+    "printTitle": "مظلة {number}",
+    "printBack": "→ العودة إلى المظلات",
+    "unavailable": "هذه المظلة غير متاحة حالياً. يرجى التواصل مع أحد الموظفين.",
+    "invalidQr": "رمز QR غير صالح."
+  },
+  "qr": {
+    "title": "رموز QR — طباعة الكل",
+    "umbrella": "مظلة {number}"
+  }
+}
